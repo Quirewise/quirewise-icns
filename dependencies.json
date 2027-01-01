@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "package": "quirewise-icns",
+  "version": "0.10.0",
+  "abi_version": 1,
+  "language": "C11",
+  "capability_status": "direct-probe only; unwired in Image and not an Image/SDK capability",
+  "reverse_dependencies_forbidden": [
+    "quirewise-image",
+    "quirewise-image-sdk",
+    "quirewise-pdf",
+    "quirewise-pdf-sdk",
+    "quirewise-cli",
+    "local internal planning directories"
+  ],
+  "dependencies": [
+    {
+      "package": "quirewise-types",
+      "cmake_package": "QuirewiseTypes",
+      "cmake_target": "Quirewise::Types",
+      "version": "0.2.0",
+      "commit": "1fd6726668754c5a03e19951185e716d090515b3",
+      "license": "Apache-2.0",
+      "scope": "public-header (QwStatus) and link",
+      "source_dir_variable": "QUIREWISE_TYPES_SOURCE_DIR"
+    },
+    {
+      "package": "quirewise-png",
+      "cmake_package": "QuirewisePng",
+      "cmake_target": "Quirewise::Png",
+      "version": "0.10.0",
+      "commit": "7a82d9737ec37ebb27eb7990773ee4b77c71a79d",
+      "license": "Apache-2.0",
+      "scope": "implementation (PNG payload decode/peek); transitively quirewise-deflate",
+      "source_dir_variable": "QUIREWISE_PNG_SOURCE_DIR"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(QuirewiseTypes CONFIG)
+find_dependency(QuirewisePng CONFIG)
+
+include("${CMAKE_CURRENT_LIST_DIR}/QuirewiseIcnsTargets.cmake")
+
+check_required_components(QuirewiseIcns)

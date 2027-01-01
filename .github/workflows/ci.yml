@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+        shared: [OFF, ON]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch dependencies
+        run: |
+          for r in quirewise-types quirewise-png quirewise-deflate; do
+            git clone --depth 1 "https://github.com/Quirewise/$r.git" "workspace/$r"
+          done
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+
+      - name: Configure
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_ICNS_BUILD_SHARED=${{ matrix.shared }} \
+            -DCMAKE_C_COMPILER=${{ matrix.cc }} \
+            -DQUIREWISE_TYPES_SOURCE_DIR="$PWD/workspace/quirewise-types" \
+            -DQUIREWISE_PNG_SOURCE_DIR="$PWD/workspace/quirewise-png" \
+            -DQUIREWISE_DEFLATE_SOURCE_DIR="$PWD/workspace/quirewise-deflate"
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build -R quirewise_icns --output-on-failure
